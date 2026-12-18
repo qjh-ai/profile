@@ -87,7 +87,7 @@ function tabURL(id, zh) {
   const path = collections.find(section => section.id === id)?.archive[0];
   const route = path ? (offline ? "local/jq-preview/" + path + ".html" : path + "/") : (offline ? "index.html" : "./");
   const url = new URL(route, root);
-  if (zh) url.searchParams.set("lang", "zh");
+  if (!zh) url.searchParams.set("lang", "en");
   return url.href;
 }
 select("header").innerHTML = `
@@ -165,13 +165,19 @@ if (current) {
 }
 
 const language = select("#language");
-const copy = [...document.querySelectorAll("[data-zh]")].map(el=>[el,el.textContent]);
+// The homepage ships with Chinese copy. The shared content lists supply English first.
+const copy = [...document.body.querySelectorAll("[data-zh], [data-en]")].map(el => ({
+  el, en: el.dataset.en ?? el.textContent, cn: el.dataset.zh ?? el.textContent
+}));
+const description = select('meta[name="description"]');
+const defaultDescription = description?.content;
 function translate(zh) {
   document.documentElement.lang = zh ? "zh-CN" : "en";
   for (const edition of document.querySelectorAll(".edition")) {
     edition.hidden = edition.lang !== document.documentElement.lang;
   }
-  for (const [el,en] of copy) el.textContent = zh ? el.dataset.zh : en;
+  for (const {el,en,cn} of copy) el.textContent = zh ? cn : en;
+  if (description) description.content = zh ? defaultDescription : description.dataset.en;
   document.title = current
     ? select(".document h1").textContent + (zh ? " · 邱杰宏" : " · Jiehong Qiu")
     : (zh ? "邱杰宏 · 人工智能、经济学与软件工程" : "Jiehong Qiu · AI, Economics & Engineering");
@@ -191,15 +197,15 @@ function translate(zh) {
 function syncLanguage() {
   const url = new URL(location.href);
   const lang = url.hash.match(/^#lang=(zh|en)$/)?.[1] || url.searchParams.get("lang");
-  translate(lang === "zh");
+  translate(lang !== "en");
 }
 syncLanguage();
 window.addEventListener("pageshow", syncLanguage);
 language.onclick=()=>{
   const zh = document.documentElement.lang === "en";
   const next = new URL(location.href);
-  if (zh) next.searchParams.set("lang","zh");
-  else next.searchParams.delete("lang");
+  if (zh) next.searchParams.delete("lang");
+  else next.searchParams.set("lang","en");
   translate(zh);
   if (next.hash.startsWith("#lang=")) next.hash = "";
   try {
