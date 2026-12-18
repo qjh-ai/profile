@@ -136,3 +136,57 @@ html:lang(en) .edition[lang="zh-CN"],html:lang(zh) .edition[lang="en"]{display:n
 .prose .edition h4{margin-top:22px;margin-bottom:10px}
 .prose .edition h3{line-height:1.45}
 .prose .edition[lang="zh-CN"] :is(h2,h3,h4){letter-spacing:0}
+
+/* Blog lists share the portfolio's dividers, typography and navigation. */
+.note-link,.prose a.note-link{display:block;position:relative;text-decoration:none;color:var(--ink);padding:25px 42px 25px 0;border-bottom:1px solid #19164e21}
+.note-link:first-child{padding-top:0}
+.note-link:last-child{border-bottom:0}
+.note-meta{display:block;color:#686d91;font-size:13px;font-weight:600;letter-spacing:0}
+.note-link strong,.prose .note-link strong{display:block;color:inherit;line-height:1.52;font-size:19px;letter-spacing:-.02em;margin-top:3px}
+.note-link:hover,.prose a.note-link:hover{color:#087cb4}
+.note-arrow{position:absolute;right:4px;top:calc(50% - 16px);font-size:22px;transition:transform .18s}
+.note-link:hover .note-arrow{transform:translate(2px,-2px)}
+.latest-notes .note-link:first-child .note-arrow{top:9px}
+.blog-archive .note-link strong{font-size:clamp(21px,2.2vw,27px)}
+.blog-archive .note-link p{font-size:16px;margin:9px 0 0;text-wrap:pretty}
+.blog-archive .note-arrow{top:44px;color:#087bb5}
+.blog-archive .note-link:first-child .note-arrow{top:17px}
+.note-filters{display:grid;grid-template-columns:1.45fr repeat(3,1fr);gap:10px;margin-bottom:38px}
+.note-filters :is(input,select){width:100%;min-width:0;min-height:46px;border:1px solid #dce0f0;border-radius:10px;padding:0 12px;background:#fff;color:var(--ink);font:inherit;font-size:14px}
+.note-filters select{cursor:pointer}
+.note-tags{display:flex;gap:6px 16px;flex-wrap:wrap;color:#0879ad;font-size:13px;font-weight:600;margin-top:12px}
+.note-tags:empty{display:none}
+.note-back{display:inline-block;color:#0879ad;font-weight:650;font-size:15px;margin-bottom:44px}
+.note.document{max-width:780px;padding-top:40px}
+.note.document h1{font-size:clamp(32px,4vw,54px);line-height:1.3;margin:12px 0 15px;text-wrap:balance;overflow-wrap:anywhere;letter-spacing:-.035em}
+.note.document:lang(zh) h1,.note-link:lang(zh) strong{letter-spacing:0}
+.note .prose{border-top:1px solid var(--line);margin-top:35px;padding-top:10px;font-size:clamp(16px,1.4vw,18px);overflow-wrap:anywhere;line-height:1.95;color:#393b62}
+.note .prose p{color:inherit;margin:1.25em 0}
+.note .prose em{font-style:italic;color:inherit}
+.note .prose img{display:block;max-width:100%;height:auto;margin:2em auto;border-radius:12px}
+.note .prose blockquote{margin:1.5em 0;padding:.1em 1.3em;background:var(--tint);border-left:3px solid var(--blue)}
+.note .prose table{border-collapse:collapse;display:block;max-width:100%;overflow:auto;font-size:.94em}
+.note .prose :is(th,td){padding:8px 16px;border:1px solid #dee3f0;text-align:left}
+.note .prose th{background:#f4f6fc}
+.note .prose :not(pre)>code{background:#eef3fc;padding:.1em .35em;border-radius:4px;font-size:.9em}
+.note .prose pre{overflow-x:auto;background:#171b39;border-radius:14px;padding:20px;color:#f2f4ff;line-height:1.7;font-size:15px;tab-size:4}
+.note .prose pre :is(.k,.kn,.kd,.kc,.ow,.o){color:#d3afff}
+.note .prose pre :is(.s,.s1,.s2,.sa,.sd,.si){color:#95e2ca}
+.note .prose pre :is(.nf,.nb,.nc,.nn){color:#81d8ff}
+.note .prose pre :is(.mi,.mf,.m){color:#ffc47f}
+.note .prose pre :is(.c,.c1,.cm){color:#b4bdde;font-style:italic}
+.note .prose mjx-container[display]{overflow-x:auto;overflow-y:hidden;padding:8px 0}
+.note .prose mjx-container svg{width:auto;height:auto;stroke:none}
+.note-toc{margin-top:32px;padding:20px 25px;background:#f3f8ff;border-radius:16px}
+.note-toc ol{list-style:none;padding:0;margin:8px 0 0;color:#0874a7}
+.note-toc .subheading{padding-left:1.3em;font-size:.93em}
+.note-toc a:hover{text-decoration:underline}
+.tools button[hidden]{display:none}
+@media(max-width:760px){
+  .note-filters{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:28px}
+  .note-filters :is(input,select){font-size:16px;padding:0 7px}
+  .note.document{padding-top:24px}.note-back{margin-bottom:28px}
+  .note-link,.prose a.note-link{padding-right:28px}
+  .note-link strong,.prose .note-link strong{font-size:18px}
+  .note-arrow{right:0;font-size:18px}
+}

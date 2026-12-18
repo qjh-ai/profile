@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="{{ page.name | split: '.' | first }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ page.title | escape }} · Jiehong Qiu</title>
+<meta name="description" content="{{ page.summary | escape }}">
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+<link rel="icon" href="{{ '/assets/jq/mark.svg' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/jq/style.css' | relative_url }}?v=notes1">
+<script src="{{ '/assets/jq/site.js' | relative_url }}?v=notes1" defer></script>
+</head>
+<body id="top" data-page="blog" data-note="{{ page.path | escape }}" data-edition="{{ page.name | split: '.' | first }}">
+<header class="wrap"><a href="{{ '/' | relative_url }}">Jiehong Qiu</a></header>
+<main class="document wrap note">
+  <a class="note-back" href="{{ '/blog/' | relative_url }}" data-tab="blog" data-zh="← 全部文章">← All posts</a>
+  <div class="note-meta">{{ page.category | escape }} · <time>{{ page.date | date: "%Y-%m-%d" }}</time></div>
+  <h1>{{ page.title | escape }}</h1>
+  <div class="note-tags"></div>
+  <div class="note-toc" hidden></div>
+  {% assign folder = page.path | split: '/' | slice: 0, 2 | join: '/' %}
+  {% assign images = folder | prepend: '/' | append: '/images/' | relative_url | prepend: 'src="' %}
+  <article class="prose">{{ content | replace: 'src="images/', images }}</article>
+  <div class="bottom"><a data-tab="blog" href="{{ '/blog/' | relative_url }}" data-zh="← 全部文章">← All posts</a><a href="#top" data-zh="返回顶部 ↑">Back to top ↑</a></div>
+</main>
+</body>
+</html>

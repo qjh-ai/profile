@@ -169,6 +169,7 @@ exclude:
   - _talks
   - _teaching
   - scripts
+  - blog/README.md
   - markdown_generator
   - talkmap
   - talkmap.py
@@ -239,6 +240,14 @@ kramdown:
   smart_quotes: lsquo,rsquo,ldquo,rdquo
   enable_coderay: false
 
+
+# Pages in blog/<article>/{zh,en}.md share a layout and their folder is the pair key.
+defaults:
+  - scope:
+      path: "blog"
+      type: pages
+    values:
+      layout: note
 
 # Outputting
 permalink: /:categories/:title/

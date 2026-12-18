@@ -39,31 +39,7 @@ const collections = [
   },
   {
     id:"blog",label:["Research notes","研究随笔"],name:["Blog","博客"],
-    archive:["blog","All posts","完整文章列表"],
-    rows:[
-      [["Aviation","航空网络"],["When one flight is late, which others will follow?","一趟航班晚点，会影响哪些后续航班？"],
-       [`Suppose a flight from Hong Kong lands in Shanghai 40 minutes late. The same aircraft is due to continue to Beijing. If the airline has enough time between flights, the delay can disappear on the ground. A tight turnaround may carry it to the next city.
-
-Now imagine a storm over Shanghai. Two flights can be late even if they share no aircraft, crew or passengers. A network of delays might simply be tracing the path of the weather.
-
-That distinction changes the question I ask of the data. For the flight to Beijing, how much earlier could it have left if the inbound aircraft had been on time, with the weather held fixed?`,
-       `假设一架从香港飞往上海的飞机晚到了 40 分钟，下一程还要飞北京。如果两班之间预留了充足的过站时间，延误可能在地面就被消化了。如果衔接很紧，这 40 分钟就可能跟着飞机去下一座城市。
-
-再想象上海上空有一场雷雨。即使两班飞机既不共用飞机和机组，也没有转机旅客，它们仍可能一起晚点。这时，延误网络描出的可能只是天气移动的轨迹。
-
-所以我想从数据里追问的是，在天气条件相同的情况下，如果前序飞机准时到达，飞往北京的航班究竟能提前多久起飞？`]],
-      [["Energy economics","能源经济学"],["An electricity bill can hide a change in behaviour","电量没变，分时电价就没起作用吗？"],
-       [`Imagine a factory that uses 100 kWh per day. After a tariff change, it still uses 100 kWh. Has the new price schedule changed anything?
-
-If a machine now runs at midnight instead of at 3 pm, the daily total will hide the shift. The factory may pay less and draw less power at the system peak, even though its energy use has stayed the same.
-
-I would start by plotting hourly load profiles for comparable workdays. That simple plot makes it easier to decide which question matters: lower consumption, lower bills or a lower peak?`,
-       `假设一家工厂每天用电 100 度。调整分时电价以后，它每天还是用 100 度电。新的价格安排起作用了吗？
-
-如果工厂把一台设备从下午三点改到午夜运行，日用电量就看不出变化。工厂的电费却可能下降，电网高峰时段的负荷也可能减轻。
-
-我会先找生产条件相近的工作日，画出每小时的负荷曲线。看过这张图，就更容易区分我们关心的究竟是节电、节省电费，还是削减高峰负荷。`]]
-    ]
+    archive:["blog","All posts","完整文章列表"]
   },
   {
     id:"cv",label:["Background","个人经历"],name:["CV","简历"],archive:["cv","Full CV","完整简历"],
@@ -80,6 +56,7 @@ const select = selector => document.querySelector(selector);
 const activeTab = document.body.dataset.page || "about";
 const root = new URL("../../", document.currentScript.src);
 const offline = root.protocol === "file:";
+const noteSource = document.body.dataset.note;
 const current = collections.find(section => section.id === activeTab);
 
 // Keep the links in the header, hero and overview in sync, including on file://.
@@ -149,8 +126,7 @@ function renderRows(list, rows) {
 }
 
 if (current) {
-  select(".document h1").dataset.zh = current.name[1];
-  if (current.id === "blog") renderRows(select(".prose"), current.rows);
+  if (!noteSource) select(".document h1").dataset.zh = current.name[1];
 } else {
   for (const {id,label,name,archive,rows} of collections) {
     const section = add(select("#sections"),"section",null,"collection wrap");
@@ -160,7 +136,9 @@ if (current) {
     add(heading,"h2",name);
     const [,en,zh] = archive;
     add(heading,"a",[en+" ↗",zh+" ↗"],"archive").dataset.tab = id;
-    renderRows(add(section,"div"), rows);
+    const list = add(section,"div");
+    if (id === "blog") list.className = "latest-notes";
+    else renderRows(list, rows);
   }
 }
 
@@ -177,7 +155,7 @@ function translate(zh) {
     edition.hidden = edition.lang !== document.documentElement.lang;
   }
   for (const {el,en,cn} of copy) el.textContent = zh ? cn : en;
-  if (description) description.content = zh ? defaultDescription : description.dataset.en;
+  if (description && !noteSource) description.content = zh ? defaultDescription : description.dataset.en;
   document.title = current
     ? select(".document h1").textContent + (zh ? " · 邱杰宏" : " · Jiehong Qiu")
     : (zh ? "邱杰宏 · 人工智能、经济学与软件工程" : "Jiehong Qiu · AI, Economics & Engineering");
@@ -192,16 +170,27 @@ function translate(zh) {
   language.lang = zh ? "en" : "zh-CN";
   menu.setAttribute("aria-label",zh?"菜单":"Menu");
   select("nav").setAttribute("aria-label",zh?"主导航":"Main");
+  document.dispatchEvent(new CustomEvent("portfolio:language", {detail: zh ? "zh" : "en"}));
 }
 // Local files may not allow replaceState to modify their query string.
 function syncLanguage() {
   const url = new URL(location.href);
   const lang = url.hash.match(/^#lang=(zh|en)$/)?.[1] || url.searchParams.get("lang");
-  translate(lang !== "en");
+  translate(noteSource ? document.body.dataset.edition === "zh" : lang !== "en");
 }
 syncLanguage();
 window.addEventListener("pageshow", syncLanguage);
+if (noteSource) language.disabled = true;
+if (!current || activeTab === "blog") {
+  const script = document.createElement("script");
+  script.src = new URL("assets/jq/blog.js?v=notes1",root);
+  document.head.append(script);
+}
 language.onclick=()=>{
+  if (noteSource) {
+    if (language.dataset.other) location.assign(language.dataset.other);
+    return;
+  }
   const zh = document.documentElement.lang === "en";
   const next = new URL(location.href);
   if (zh) next.searchParams.delete("lang");
