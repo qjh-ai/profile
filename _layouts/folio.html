@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ page.title | escape }} · Jiehong Qiu</title>
+<link rel="icon" href="{{ '/assets/jq/mark.svg' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/jq/style.css' | relative_url }}">
+<script src="{{ '/assets/jq/site.js' | relative_url }}" defer></script>
+</head>
+<body id="top" data-page="{{ page.url | remove: '/' | replace: 'publications', 'research' }}">
+<header class="wrap"><a href="{{ '/' | relative_url }}">Jiehong Qiu</a></header>
+<main class="document wrap">
+  <small data-zh="邱杰宏">Jiehong Qiu</small>
+  <h1>{{ page.title | escape }}</h1>
+  <div class="prose">{{ content }}</div>
+  <div class="bottom"><a href="mailto:jiehqiu@polyu.edu.hk">jiehqiu@polyu.edu.hk</a><a href="#top" data-zh="返回顶部 ↑">Back to top ↑</a></div>
+</main>
+</body>
+</html>
