@@ -5,18 +5,9 @@ const collections = [
     id:"research", label:["Selected work","学术成果"], name:["Research","研究论文"],
     archive:["publications","All publications","完整论文列表"],
     rows:[
-      [["Transport Policy · 2025","Transport Policy · 2025"],
-       ["How China’s aviation network changed during and after the pandemic","疫情期间及之后，中国航空网络发生了哪些变化？"],
-       ["We used machine learning to study changes in the structure of China’s aviation network.","这项研究用机器学习分析疫情期间及之后中国航空网络的结构演变。"],
-       ["Ziyu Cui, Hanjiang Dong, Kun Wang, Jiehong Qiu, Xiaowen Fu. The structural evolution of the Chinese aviation network during and after the pandemic: A machine learning-based approach. Transport Policy, 172, 103774.", "Ziyu Cui、Hanjiang Dong、Kun Wang、邱杰宏、Xiaowen Fu。《疫情期间及之后中国航空网络的结构演变——基于机器学习的研究》。Transport Policy，第 172 卷（2025 年），103774。"]],
-      [["China Economic Review · 2025","China Economic Review · 2025"],
-       ["Time-of-use electricity pricing in Chinese industry","中国工业部门的分时电价效应"],
-       ["How do industrial consumers respond when electricity prices vary across the day? We examined evidence from China’s industrial sector.","当不同时段的电价发生变化，工业用户如何调整用电？我们用中国工业部门的数据研究这个问题。"],
-       ["Lingfang Li, Jiehong Qiu, Gang Fang. The effect of electricity time-of-use plans: Evidence from the industrial sector in China. China Economic Review, 91, 102390.", "Lingfang Li、邱杰宏、Gang Fang。《分时电价方案的影响——来自中国工业部门的证据》。China Economic Review，第 91 卷（2025 年），102390。"]],
-      [["Energy Policy · 2024","Energy Policy · 2024"],
-       ["Household wealth, temperature and energy inequality","家庭财富、气温与能源不平等"],
-       ["We studied how household wealth shapes energy use in response to temperature changes.","我们研究家庭财富如何影响居民面对气温变化时的用能选择。"],
-       ["Jing Liang, Jiehong Qiu, Xiangrui Wang, Jikai Wu, Sansi Yang, You Zhou. Examining energy inequality: The impact of household wealth on heterogeneous response to temperatures. Energy Policy, 190, 114142.", "Jing Liang、邱杰宏、Xiangrui Wang、Jikai Wu、Sansi Yang、You Zhou。《能源不平等研究——家庭财富如何影响不同家庭对气温变化的响应》。Energy Policy，第 190 卷（2024 年），114142。"]]
+      ["Transport Policy · 2025", "The structural evolution of the Chinese aviation network during and after the pandemic: A machine learning-based approach", null, "Ziyu Cui, Hanjiang Dong, Kun Wang, Jiehong Qiu, Xiaowen Fu. “The structural evolution of the Chinese aviation network during and after the pandemic: A machine learning-based approach.” Transport Policy, 172 (2025): 103774."],
+      ["China Economic Review · 2025", "The effect of electricity time-of-use plans: Evidence from the industrial sector in China", null, "Li, Lingfang, Jiehong Qiu, and Gang Fang. “The effect of electricity time-of-use plans: Evidence from the industrial sector in China.” China Economic Review, 91 (2025): 102390."],
+      ["Energy Policy · 2024", "Examining energy inequality: The impact of household wealth on heterogeneous response to temperatures", null, "Jing Liang, Jiehong Qiu, Xiangrui Wang, Jikai Wu, Sansi Yang, You Zhou. “Examining energy inequality: The impact of household wealth on heterogeneous response to temperatures.” Energy Policy, 190 (2024): 114142."]
     ]
   },
   {
@@ -119,7 +110,7 @@ function renderRows(list, rows) {
     const summary = add(item,"summary");
     add(summary,"span",category);
     add(summary,"b",title);
-    add(item,"p",body);
+    if (body) add(item,"p",body);
     if(citation) add(item,"p",citation,"citation");
     if(url) add(item,"a",["Watch on Xiaohongshu ↗","在小红书查看课程 ↗"]).href=url;
   }

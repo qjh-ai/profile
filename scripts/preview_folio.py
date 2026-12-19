@@ -73,6 +73,9 @@ for file in sorted((root / "blog").glob("*/*.md")):
     }
     catalog.append(entry)
     html = template
+    rendered = note_markdown.render(body)
+    html = re.sub(r"{% if content contains '<img' %}(.*?){% endif %}",
+                  lambda m: m[1] if "<img" in rendered else "", html)
     for key in ("title", "category", "summary", "path"):
         value = source if key == "path" else entry[key]
         html = html.replace("{{ page." + key + " | escape }}", escape(value))
@@ -86,7 +89,7 @@ for file in sorted((root / "blog").glob("*/*.md")):
     html = re.sub(r'{{ content [|] replace: .*?}}', 'NOTE_BODY', html)
     if '{{' in html or '{%' in html:
         raise ValueError('Unresolved note template tag')
-    content = note_markdown.render(body).replace('src="images/', f'src="../../../../blog/{file.parent.name}/images/')
+    content = rendered.replace('src="images/', f'src="../../../../blog/{file.parent.name}/images/')
     output.write_text(html.replace('NOTE_BODY', content), encoding="utf-8")
 
 (target / 'posts.js').write_text(
