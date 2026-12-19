@@ -14,7 +14,10 @@
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const root = document.documentElement;
   root.classList.add("entering");
+  let finished = false;
   function finish() {
+    if (finished) return;
+    finished = true;
     clearTimeout(deadline);
     document.removeEventListener("keydown", skip);
     root.classList.remove("entering");
@@ -24,11 +27,13 @@
   function skip(event) {
     if (event.key === "Escape") finish();
   }
-  const deadline = setTimeout(finish, 6000);
+  // Avoid trapping visitors if a request stalls. Article covers keep their original timeout.
+  const deadline = setTimeout(finish, document.body.dataset.note ? 6000 : 15000);
   document.addEventListener("keydown", skip);
   const minimum = new Promise(resolve => setTimeout(resolve, reduced ? 0 : 480));
   document.addEventListener("DOMContentLoaded", () => {
-    const images = [...document.querySelectorAll("main img, .brand img")];
+    // The QR previews live in closed dialogs outside <main>. Wait for their pixels too.
+    const images = [...document.querySelectorAll("main img, .brand img, .social-code img")];
     const portrait = document.getElementById("portrait-photo");
     if (portrait) {
       // SVG images are absent from document.images. Share the preloaded URL.
@@ -41,7 +46,10 @@
       img.loading = "eager";
       if (img.decode) return img.decode();
       if (img.complete) return Promise.resolve();
-      return new Promise(resolve => { img.onload = img.onerror = resolve; });
+      return new Promise(resolve => {
+        img.addEventListener("load", resolve, {once:true});
+        img.addEventListener("error", resolve, {once:true});
+      });
     });
     Promise.allSettled([minimum, ...waits]).then(finish);
   }, {once:true});

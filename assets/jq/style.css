@@ -58,11 +58,8 @@ body:has(.social-panel[open]){overflow:hidden}
 .account-number{font-size:15px;margin-top:4px;color:var(--text)}
 .account-number b{color:var(--ink);user-select:all}
 .social-panel p{font-size:14px;margin:2px 0 18px;line-height:1.65;text-wrap:pretty}
-/* Frame each original card in CSS so the code is neither redrawn nor recompressed. */
-.social-code{position:relative;overflow:hidden;aspect-ratio:1;width:min(260px,100%,51dvh);margin:10px auto 0}
-.social-code img{position:absolute;max-width:none;height:auto;display:block}
-#channels .social-code img{width:calc(100% * 796 / 564);left:calc(-100% * 120 / 564);top:calc(-100% * 232 / 564)}
-#rednote .social-code img{width:calc(100% * 987 / 260);left:calc(-100% * 659 / 260);top:calc(-100% * 1019 / 260)}
+.social-code{aspect-ratio:1;width:min(260px,100%,51dvh);margin:10px auto 0}
+.social-code img{display:block;width:100%;height:auto}
 .social-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .social-actions a,.copy-account{display:flex;align-items:center;justify-content:center;min-height:46px;gap:9px;border-radius:12px;background:var(--ink);color:white;font-size:14px;font-weight:700}
 .copy-account:hover{background:#302c72;color:white}

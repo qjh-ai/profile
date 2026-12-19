@@ -227,7 +227,7 @@ for (const trigger of document.querySelectorAll(".follow [aria-controls]")) {
   const account = panel.querySelector(".account-number b") || panel.querySelector(".social-account");
   const status = panel.querySelector(".copy-message");
   const card = panel.querySelector(".social-code img");
-  card.addEventListener("error", () => {
+  function showCardFallback() {
     card.parentElement.hidden = true;
     const hint = panel.querySelector("p");
     const fallback = {
@@ -236,7 +236,10 @@ for (const trigger of document.querySelectorAll(".follow [aria-controls]")) {
     };
     Object.assign(copy.find(item => item.el === hint), fallback);
     hint.textContent = document.documentElement.lang === "en" ? fallback.en : fallback.cn;
-  });
+  }
+  // An eager image may already have failed before this deferred script ran.
+  if (card.complete && !card.naturalWidth) showCardFallback();
+  else card.addEventListener("error", showCardFallback, {once:true});
   trigger.addEventListener("click", () => {
     status.textContent = "";
     panel.showModal();
