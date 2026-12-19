@@ -7,8 +7,9 @@
 <meta name="description" content="邱杰宏，香港理工大学高级研究员。这里收录我在人工智能、应用经济学和软件工程领域的研究、项目与课程。" data-en="Jiehong Qiu, Senior Research Fellow at The Hong Kong Polytechnic University. Research, projects and teaching in AI, applied economics and software engineering.">
 <link rel="preload" href="images/jq-portrait.webp" as="image" fetchpriority="high">
 <link rel="icon" href="assets/jq/mark.svg">
-<link rel="stylesheet" href="assets/jq/style.css?v=follow1">
+<link rel="stylesheet" href="assets/jq/style.css?v=weave1">
 <script src="assets/jq/site.js?v=follow1" defer></script>
+<script src="assets/jq/focus.js?v=weave1" defer></script>
 </head>
 <body id="top">
 <script src="assets/jq/entrance.js?v=entry2"></script>
@@ -26,9 +27,6 @@
   <g fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 22V10.5a2 2 0 0 1 2-2h12.8V24H10.7a2.2 2.2 0 1 1 0-4.4h12.6"/><path d="M14 8.5v6l2.3-1.6 2.3 1.6v-6"/></g>
 </symbol>
 <symbol id="copy-mark" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"/></symbol>
-<symbol id="nodes" viewBox="0 0 24 24"><circle cx="12" cy="4" r="2.6"/><circle cx="5" cy="18" r="2.6"/><circle cx="19" cy="18" r="2.6"/><circle cx="12" cy="12" r="2"/><path d="M12 7v3m-2 3-3 3m7-3 3 3M9 4a10 10 0 0 0-7 10M15 4a10 10 0 0 1 7 10M9 21q3 1 6 0"/></symbol>
-<symbol id="chart" viewBox="0 0 24 24"><path d="M3 3v18h18M7 16v-3m6 3V9m6 7V5M6 8l5-4"/></symbol>
-<symbol id="code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 3l-4 18"/></symbol>
 </defs></svg>
 <header class="wrap"><a href="#about">邱杰宏</a></header>
 <main>
@@ -77,37 +75,34 @@
 <section id="expertise" class="block">
 <div class="wrap">
 <div class="heading"><small data-en="What I do">专业方向</small><h2 data-en="My Expertise">我的专长</h2></div>
-<figure class="focus-map" role="img" aria-labelledby="focus-description">
-<figcaption id="focus-description" class="focus-description" data-en="My work sits at the intersection of AI and machine learning, causal inference, software engineering, and empirical industrial organization.">我的研究聚焦于人工智能与机器学习、因果推断、软件工程和实证产业组织的交叉领域。</figcaption>
-<svg class="focus-sets" viewBox="0 0 800 520" preserveAspectRatio="none" fill="none" aria-hidden="true">
-<defs>
-  <ellipse id="focus-ai" cx="268" cy="180" rx="264" ry="159" transform="rotate(17 268 180)"/>
-  <ellipse id="focus-causal" cx="532" cy="180" rx="264" ry="159" transform="rotate(-17 532 180)"/>
-  <ellipse id="focus-software" cx="268" cy="340" rx="264" ry="159" transform="rotate(-17 268 340)"/>
-  <ellipse id="focus-io" cx="532" cy="340" rx="264" ry="159" transform="rotate(17 532 340)"/>
-  <clipPath id="inside-ai"><use href="#focus-ai"/></clipPath>
-  <clipPath id="inside-causal"><use href="#focus-causal"/></clipPath>
-  <clipPath id="inside-software"><use href="#focus-software"/></clipPath>
-  <linearGradient id="focus-ink" x1="0" y1="0" x2="1" y2="1">
-    <stop stop-color="#373786"/><stop offset="1" stop-color="#17144f"/>
-  </linearGradient>
-</defs>
-<g stroke-width="1.6" fill-opacity=".17" stroke-opacity=".8">
-  <use href="#focus-ai" fill="#55c9ff" stroke="#45baf0"/>
-  <use href="#focus-causal" fill="#ff9686" stroke="#fa807d"/>
-  <use href="#focus-software" fill="#9986fc" stroke="#9482f1"/>
-  <use href="#focus-io" fill="#ffbd53" stroke="#ffb348"/>
-</g>
-<!-- The highlighted area is the actual intersection of all four ellipses. -->
-<g clip-path="url(#inside-ai)"><g clip-path="url(#inside-causal)"><g clip-path="url(#inside-software)">
-  <use href="#focus-io" fill="url(#focus-ink)"/>
-</g></g></g>
-</svg>
-<div class="focus-label field-ai"><svg aria-hidden="true"><use href="#nodes"/></svg><span class="full" data-en="AI &amp; Machine Learning">AI 与 ML</span><span class="compact">AI &amp; ML</span></div>
-<div class="focus-label field-causal"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="5" cy="18" r="2.6"/><circle cx="19" cy="18" r="2.6"/><circle cx="12" cy="5" r="2.6"/><path d="m9 8-3.5 5.5m0-4v4h4M15 8l3.5 5.5m0-4v4h-4M9 18h6m-2-2 2 2-2 2"/></svg><span data-en="Causal Inference">因果推断</span></div>
-<div class="focus-label field-software"><svg aria-hidden="true"><use href="#code"/></svg><span data-en="Software Engineering">软件工程</span></div>
-<div class="focus-label field-io"><svg aria-hidden="true"><use href="#chart"/></svg><span data-en="Empirical Industrial Organization">实证产业组织</span></div>
-<div class="focus-label field-center"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/><circle cx="12" cy="12" r="2" fill="currentColor" stroke="none"/></svg><span data-en="My Focus">研究重点</span></div>
+<figure class="focus-map" aria-labelledby="focus-description">
+  <figcaption id="focus-description" class="focus-description" data-en="My work sits at the intersection of AI and machine learning, causal inference, software engineering, and empirical industrial organization.">我的研究聚焦于人工智能与机器学习、因果推断、软件工程和实证产业组织的交叉领域。</figcaption>
+  <button class="focus-field field-ai" type="button" data-field="ai" aria-pressed="false">
+    <span data-en="AI &amp; Machine Learning">AI 与机器学习</span>
+    <span data-en="Predicting demand">预测市场需求</span>
+  </button>
+  <button class="focus-field field-causal" type="button" data-field="causal" aria-pressed="false">
+    <span data-en="Causal Inference">因果推断</span>
+    <span data-en="Evaluating policy effects">评估政策效果</span>
+  </button>
+  <button class="focus-field field-software" type="button" data-field="software" aria-pressed="false">
+    <span data-en="Software Engineering">软件工程</span>
+    <span data-en="Building decision tools">开发决策工具</span>
+  </button>
+  <button class="focus-field field-io" type="button" data-field="io" aria-pressed="false">
+    <span data-en="Empirical Industrial Organization">实证产业组织</span>
+    <span data-en="Studying competition">研究市场竞争</span>
+  </button>
+  <div class="focus-art" aria-hidden="true">
+    <svg class="focus-weave" viewBox="-116 -116 232 232" fill="none"></svg>
+    <div class="focus-core">
+      <svg viewBox="0 0 56 46" fill="none" stroke-width="7" stroke-linecap="round">
+        <path stroke="currentColor" d="M16 6v20a10 10 0 0 1-12 10M37 6a15 15 0 1 0 .01 0"/>
+        <path stroke="var(--blue)" d="m37 27 13 13"/>
+      </svg>
+      <span data-en="My Focus">研究重点</span>
+    </div>
+  </div>
 </figure>
 </div></section>
 <div id="sections"></div>
