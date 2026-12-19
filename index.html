@@ -9,7 +9,7 @@
 <link rel="preload" href="images/wechat-channels-qr.webp" as="image" type="image/webp">
 <link rel="preload" href="images/xiaohongshu-qr.webp" as="image" type="image/webp">
 <link rel="icon" href="assets/jq/mark.svg">
-<link rel="stylesheet" href="assets/jq/style.css?v=qr1">
+<link rel="stylesheet" href="assets/jq/style.css?v=fields2">
 <script src="assets/jq/site.js?v=qr1" defer></script>
 <script src="assets/jq/focus.js?v=weave1" defer></script>
 </head>
@@ -81,19 +81,25 @@
   <figcaption id="focus-description" class="focus-description" data-en="My work sits at the intersection of AI and machine learning, causal inference, software engineering, and empirical industrial organization.">我的研究聚焦于人工智能与机器学习、因果推断、软件工程和实证产业组织的交叉领域。</figcaption>
   <button class="focus-field field-ai" type="button" data-field="ai" aria-pressed="false">
     <span data-en="AI &amp; Machine Learning">AI 与机器学习</span>
-    <span data-en="Predicting demand">预测市场需求</span>
+    <span class="focus-copy" data-en="I explore how the latest AI models, intelligent agents and machine learning methods can inform industry research and decision-making.">探索前沿 AI 模型、智能体与机器学习方法在产业研究和决策中的应用。</span>
   </button>
   <button class="focus-field field-causal" type="button" data-field="causal" aria-pressed="false">
     <span data-en="Causal Inference">因果推断</span>
-    <span data-en="Evaluating policy effects">评估政策效果</span>
+    <span class="focus-copy" data-en="I combine AI with causal identification to uncover the mechanisms behind economic behavior.">融合 AI 与因果识别，揭示经济行为背后的因果机制。</span>
   </button>
   <button class="focus-field field-software" type="button" data-field="software" aria-pressed="false">
     <span data-en="Software Engineering">软件工程</span>
-    <span data-en="Building decision tools">开发决策工具</span>
+    <span class="focus-copy" data-en="I turn research into AI products and software systems for real-world use.">将科研成果转化为可落地的智能产品与工程系统。</span>
   </button>
-  <button class="focus-field field-io" type="button" data-field="io" aria-pressed="false">
+  <button class="focus-field field-io" type="button" data-field="io" aria-pressed="false" aria-describedby="industry-tags">
     <span data-en="Empirical Industrial Organization">实证产业组织</span>
-    <span data-en="Studying competition">研究市场竞争</span>
+    <span class="focus-copy" data-en="I study demand, pricing, strategic interactions among firms and how market structures evolve.">研究需求、定价、企业博弈及市场结构与形态的演变。</span>
+    <span id="industry-tags" class="industry-tags">
+      <span data-en="Aviation">航空产业</span>
+      <span data-en="AI industry">AI 产业</span>
+      <span data-en="Platform economy">平台经济</span>
+      <span data-en="Healthcare">医疗产业</span>
+    </span>
   </button>
   <div class="focus-art" aria-hidden="true">
     <svg class="focus-weave" viewBox="-116 -116 232 232" fill="none"></svg>
