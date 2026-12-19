@@ -198,7 +198,7 @@ window.addEventListener("pageshow", syncLanguage);
 if (noteSource) language.disabled = true;
 if (!current || activeTab === "blog") {
   const script = document.createElement("script");
-  script.src = new URL("assets/jq/blog.js?v=wechat1",root);
+  script.src = new URL("assets/jq/blog.js?v=wechat2",root);
   document.head.append(script);
 }
 language.onclick=()=>{

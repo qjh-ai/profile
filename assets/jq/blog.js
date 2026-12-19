@@ -106,7 +106,9 @@
       return field;
     }
     const date = picker(zh ? "全部日期" : "All dates", entries.map(p => p.date));
-    const category = picker(zh ? "全部分类" : "All categories", entries.map(p => p.category));
+    const categories = new Set(entries.map(p => p.category));
+    const category = categories.size > 1 ? picker(zh ? "全部分类" : "All categories", categories) : null;
+    if (!category) filters.classList.add("single-category");
     const tag = picker(zh ? "全部标签" : "All tags", entries.flatMap(p => p.tags));
     const results = make(host, "div", "", "note-results");
     results.setAttribute("aria-live", "polite");
@@ -114,7 +116,7 @@
       const query = search.value.trim().toLowerCase();
       const matches = entries.filter(p =>
         (!date.value || p.date === date.value) &&
-        (!category.value || p.category === category.value) &&
+        (!category?.value || p.category === category.value) &&
         (!tag.value || p.tags.includes(tag.value)) &&
         [p.title,p.otherTitle,p.summary,p.category,p.date,...p.tags].join(" ").toLowerCase().includes(query)
       );
@@ -148,7 +150,7 @@
 
   if (here) prepareArticle();
   const catalog = document.createElement("script");
-  catalog.src = new URL(offline ? "local/jq-preview/posts.js" : "assets/jq/posts.js?v=wechat1", root);
+  catalog.src = new URL(offline ? "local/jq-preview/posts.js" : "assets/jq/posts.js?v=wechat2", root);
   catalog.onload = () => {
     const posts = window.portfolioPosts.map(post => ({
       ...post,

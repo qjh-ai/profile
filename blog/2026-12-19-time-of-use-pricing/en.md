@@ -1,4 +1,5 @@
 ---
+published: false
 title: An electricity bill can hide a change in behaviour
 date: '2026-12-19'
 category: Energy economics
