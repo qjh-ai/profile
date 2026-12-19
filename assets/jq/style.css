@@ -172,8 +172,11 @@ summary span{color:#696d90;font-weight:600;letter-spacing:0;font-size:13px}
 summary:after{content:"+";grid-column:2;grid-row:1/3;justify-self:end;font-size:26px;font-weight:400}
 details[open] summary:after{content:"−"}
 details p{padding:0 34px 24px 0;white-space:pre-line}
-details a,.archive{display:inline-block;font-weight:700;color:#0874a7;margin-bottom:20px}
+details > a,.archive{display:inline-block;font-weight:700;color:#0874a7;margin-bottom:20px}
 .archive{margin-top:28px;font-size:14px}
+summary .course-link{justify-self:start;color:var(--ink);text-decoration-thickness:1px;text-underline-offset:4px}
+summary .course-link::after{content:"\00a0↗";font-size:.8em;color:#0874a7}
+summary .course-link:hover{color:#0874a7}
 details a:hover,.archive:hover{text-decoration:underline}
 footer{text-align:center;padding-top:94px}
 .email{display:inline-flex;align-items:center;gap:12px;color:#087fb7;font-size:clamp(20px,2vw,32px);font-weight:600;margin-top:18px;letter-spacing:-.035em}

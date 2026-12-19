@@ -20,12 +20,12 @@ const collections = [
     ]
   },
   {
-    id:"teaching",label:["Learn with me","教学资源"],name:["Teaching","课程"],
+    id:"teaching",label:["Learn with me","教学资源"],name:["Open Courses","公开课程"],
     archive:["teaching","All courses","完整课程列表"],
     rows:[
-      [["12 sessions · Mandarin","12 节 · 中文"],["Python for Data Analysis","Python 数据分析"],["From Python fundamentals and data cleaning to regression and forecasting with economic and financial data.","从 Python 基础、数据清洗与可视化开始，用经济金融数据练习回归和预测。"],null,"https://xhslink.com/o/Ae7QozfQcKq"],
-      [["Econometrics · Mandarin","计量经济学 · 中文"],["Causal Inference and Data Analysis","因果推断与数据分析"],["Use pension participation and household consumption to explore causal graphs, identification and double machine learning in Python.","以养老计划对家庭消费的影响为例，学习因果图、识别假设与双重机器学习的 Python 实现。"],null,"https://xhslink.com/o/2ZFiRNsaJqr"],
-      [["15 sessions · Mandarin","15 节 · 中文"],["AI + Python for Data Science","AI + Python 数据分析"],["Use AI to assist with programming, data preparation and reporting. Then train classifiers and fine-tune a ResNet model.","用 AI 辅助编程、处理数据与生成报告，进而训练分类模型，动手微调 ResNet。"],null,"https://xhslink.com/o/8otR0YZi4cL"]
+      [["Mar. 2025 · 10 lessons · Mandarin","2025 年 3 月 · 10 节 · 中文"],["Causal Inference and Machine Learning","因果推断与机器学习"],["Use pension participation and household consumption to explore causal graphs, identification and double machine learning in Python.","以养老计划对家庭消费的影响为例，学习因果图、识别假设与双重机器学习的 Python 实现。"],null,"https://weixin.qq.com/sph/ACArOf4FBG"],
+      [["Oct. 2025 · 15 lessons · Mandarin","2025 年 10 月 · 15 节 · 中文"],["Data Analysis with AI and Python","AI Python 数据分析课程"],["Use AI to assist with programming, data preparation and reporting. Then train classifiers and fine-tune a ResNet model.","用 AI 辅助编程、处理数据与生成报告，进而训练分类模型，动手微调 ResNet。"],null,"https://weixin.qq.com/sph/AvQnx1y2Ki"],
+      [["Nov. 2024 · 12 lessons · Mandarin","2024 年 11 月 · 12 节 · 中文"],["Python for Data Analysis","Python 数据分析"],["From Python fundamentals and data cleaning to regression and forecasting with economic and financial data.","从 Python 基础、数据清洗与可视化开始，用经济金融数据练习回归和预测。"],null,"https://weixin.qq.com/sph/AXmavYwdjO"]
     ]
   },
   {
@@ -64,7 +64,7 @@ select("header").innerHTML = `
 <a data-tab="about" data-zh="关于我">About</a>
 <a data-tab="research" data-zh="研究">Research</a>
 <a data-tab="projects" data-zh="项目">Projects</a>
-<a data-tab="teaching" data-zh="课程">Teaching</a>
+<a data-tab="teaching" data-zh="公开课程">Open Courses</a>
 <a data-tab="blog" data-zh="博客">Blog</a>
 <a data-tab="cv" data-zh="简历">CV</a>
 </nav>
@@ -107,10 +107,16 @@ function renderRows(list, rows) {
     const item = add(list,"details");
     const summary = add(item,"summary");
     add(summary,"span",category);
-    add(summary,"b",title);
+    if (url) {
+      const link = add(summary,"a",title,"course-link");
+      link.href = url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+    } else {
+      add(summary,"b",title);
+    }
     if (body) add(item,"p",body);
     if(citation) add(item,"p",citation,"citation");
-    if(url) add(item,"a",["Watch on Xiaohongshu ↗","在小红书查看课程 ↗"]).href=url;
   }
 }
 

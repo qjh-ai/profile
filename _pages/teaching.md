@@ -1,6 +1,6 @@
 ---
 layout: folio
-title: "Teaching"
+title: "Open Courses"
 permalink: /teaching/
 author_profile: true
 ---
@@ -13,36 +13,9 @@ I developed and teach three courses that combine **Python programming**, **econo
 
 ---
 
-## Course 1 · Python for Data Analysis
+## Course 1 · Causal Inference and Machine Learning
 
-Learn how to collect, clean, visualize and model data in Python. The course follows a complete research workflow using examples from economics and finance, from collecting raw data to interpreting a model’s results.
-
-### Part I · Python fundamentals (5 sessions)
-
-1. **Getting started** — Explore Python and common development environments.
-2. **Installation and setup** — Install Anaconda, set environment variables and manage packages.
-3. **Programming in Python** — Work with data types, control flow, functions, modules and CSV, Excel and JSON files.
-4. **Core libraries** — Use NumPy, pandas and Matplotlib.
-5. **Python and large language models** — Generate and debug code with language models.
-
-### Part II · Data science in Python (4 sessions)
-
-1. **Data preparation** — Clean data, calculate descriptive statistics and connect to databases.
-2. **Data collection** — Gather data from websites and APIs.
-3. **Visualization** — Create charts with Matplotlib, Seaborn and Plotly, then automate chart creation with language models.
-4. **Large datasets** — Read data in chunks and use parallel computing and GPU acceleration.
-
-### Part III · Applications in economics and finance (3 sessions)
-
-1. **Economic and financial analysis** — Study regression models, supply and demand, economic growth and financial texts.
-2. **Python and machine learning** — Explore causal identification and housing price prediction.
-3. **Python and language models** — Forecast time series with TimesFM and work through a game theory example.
-
-[Watch Python for Data Analysis on Xiaohongshu ↗](https://xhslink.com/o/Ae7QozfQcKq)
-
----
-
-## Course 2 · Causal Inference and Data Analysis
+**Mar. 2025 · 10 lessons · Mandarin** · [Watch on WeChat Channels ↗](https://weixin.qq.com/sph/ACArOf4FBG)
 
 How do we move from a causal question to an estimate we can interpret? This course uses policy and economic data to connect causal assumptions, machine learning and estimation in Python.
 
@@ -105,13 +78,11 @@ How do we move from a causal question to an estimate we can interpret? This cour
 - Write a report and interpret the results.
 - Compare models and check robustness.
 
-[Watch Causal Inference and Data Analysis on Xiaohongshu ↗](https://xhslink.com/o/2ZFiRNsaJqr)
-
 ---
 
-## Course 3 · AI + Python for Data Science
+## Course 2 · Data Analysis with AI and Python
 
-**15 sessions** in three parts
+**Oct. 2025 · 15 lessons · Mandarin** · [Watch on WeChat Channels ↗](https://weixin.qq.com/sph/AvQnx1y2Ki)
 
 - Python and AI fundamentals (8 sessions)
 - Hands-on data science with AI (4 sessions)
@@ -141,11 +112,34 @@ How do we move from a causal question to an estimate we can interpret? This cour
 2. **Intermediate** — Convolutional and recurrent neural networks.
 3. **Advanced** — Fine-tune a ResNet model and implement the training code.
 
-[Watch AI + Python for Data Science on Xiaohongshu ↗](https://xhslink.com/o/8otR0YZi4cL)
-
 ---
 
-Each course includes coding exercises and public learning materials on Xiaohongshu.
+## Course 3 · Python for Data Analysis
+
+**Nov. 2024 · 12 lessons · Mandarin** · [Watch on WeChat Channels ↗](https://weixin.qq.com/sph/AXmavYwdjO)
+
+Learn how to collect, clean, visualize and model data in Python. The course follows a complete research workflow using examples from economics and finance, from collecting raw data to interpreting a model’s results.
+
+### Part I · Python fundamentals (5 sessions)
+
+1. **Getting started** — Explore Python and common development environments.
+2. **Installation and setup** — Install Anaconda, set environment variables and manage packages.
+3. **Programming in Python** — Work with data types, control flow, functions, modules and CSV, Excel and JSON files.
+4. **Core libraries** — Use NumPy, pandas and Matplotlib.
+5. **Python and large language models** — Generate and debug code with language models.
+
+### Part II · Data science in Python (4 sessions)
+
+1. **Data preparation** — Clean data, calculate descriptive statistics and connect to databases.
+2. **Data collection** — Gather data from websites and APIs.
+3. **Visualization** — Create charts with Matplotlib, Seaborn and Plotly, then automate chart creation with language models.
+4. **Large datasets** — Read data in chunks and use parallel computing and GPU acceleration.
+
+### Part III · Applications in economics and finance (3 sessions)
+
+1. **Economic and financial analysis** — Study regression models, supply and demand, economic growth and financial texts.
+2. **Python and machine learning** — Explore causal identification and housing price prediction.
+3. **Python and language models** — Forecast time series with TimesFM and work through a game theory example.
 
 </div>
 
@@ -157,37 +151,9 @@ Each course includes coding exercises and public learning materials on Xiaohongs
 
 ---
 
-## 课程 1 · Python 数据分析
+## 课程 1 · 因果推断与机器学习
 
-本课程系统介绍 Python 在数据分析中的核心应用，涵盖编程基础、数据科学方法与经济金融实证案例。课程以实践为导向，帮助学习者掌握从数据获取、清洗、可视化到建模分析的完整流程。通过真实经济与金融场景的应用，学生将能够熟练运用 Python 工具进行数据驱动的研究与决策分析。
-
-### 第一部分 · Python 基础（5 节）
-
-1. **Python 基础** — Python 简介与常用集成开发环境。
-2. **Python 安装与环境设置** — Anaconda、环境变量与包管理。
-3. **Python 编程操作** — 基本数据类型、控制结构、函数与模块、文件操作（CSV、Excel、JSON）。
-4. **常用模块** — NumPy、Pandas、Matplotlib 等。
-5. **Python 与大语言模型** — 使用大语言模型进行代码生成与调试。
-
-### 第二部分 · Python 数据科学（4 节）
-
-1. **数据处理** — 数据清洗、描述性统计、数据库连接。
-2. **数据获取** — 爬虫与 API 调用。
-3. **数据可视化** — Matplotlib、Seaborn、Plotly 与基于大模型的自动图表生成。
-4. **大规模数据处理** — 分块读取、并行计算、GPU 加速。
-
-### 第三部分 · 经济金融应用案例（3 节）
-
-1. **经济金融案例分析** — 回归模型、供需关系、经济增长与金融文本分析。
-2. **Python 与机器学习** — 因果识别与房价预测。
-3. **Python 与大语言模型** — TimesFM 时间序列预测与博弈论案例。
-
-[在小红书观看《Python 数据分析》↗](https://xhslink.com/o/Ae7QozfQcKq)
-
----
-
-## 课程 2 · 因果推断与数据分析
-
+**2025 年 3 月 · 10 节 · 中文** · [在微信视频号观看 ↗](https://weixin.qq.com/sph/ACArOf4FBG)
 
 本课程介绍因果推断的核心理论、机器学习方法在因果识别中的应用，以及如何通过 Python 实证实现政策与经济问题的因果分析。课程通过真实数据案例帮助学生掌握从因果假设建立到估计方法选择的全过程。
 
@@ -250,12 +216,11 @@ Each course includes coding exercises and public learning materials on Xiaohongs
 - 报告撰写与结果解释
 - 模型选择与稳健性检验
 
-[在小红书观看《因果推断与数据分析》↗](https://xhslink.com/o/2ZFiRNsaJqr)
-
 ---
 
-## 课程 3 · AI + Python 数据分析
-**共 15 节，分为三个部分**
+## 课程 2 · AI Python 数据分析课程
+
+**2025 年 10 月 · 15 节 · 中文** · [在微信视频号观看 ↗](https://weixin.qq.com/sph/AvQnx1y2Ki)
 
 - Python 与 AI 基础（8 节）
 - 基于 AI 的数据科学实操（4 节）
@@ -286,10 +251,33 @@ Each course includes coding exercises and public learning materials on Xiaohongs
 2. **Python 中级案例** — CNN 与 RNN 模型。
 3. **Python 高级案例** — ResNet 模型微调与代码实现。
 
-[在小红书观看《AI + Python 数据分析》↗](https://xhslink.com/o/8otR0YZi4cL)
-
 ---
 
-每门课程都配有编程练习和在小红书公开分享的学习资料。
+## 课程 3 · Python 数据分析
+
+**2024 年 11 月 · 12 节 · 中文** · [在微信视频号观看 ↗](https://weixin.qq.com/sph/AXmavYwdjO)
+
+本课程系统介绍 Python 在数据分析中的核心应用，涵盖编程基础、数据科学方法与经济金融实证案例。课程以实践为导向，帮助学习者掌握从数据获取、清洗、可视化到建模分析的完整流程。通过真实经济与金融场景的应用，学生将能够熟练运用 Python 工具进行数据驱动的研究与决策分析。
+
+### 第一部分 · Python 基础（5 节）
+
+1. **Python 基础** — Python 简介与常用集成开发环境。
+2. **Python 安装与环境设置** — Anaconda、环境变量与包管理。
+3. **Python 编程操作** — 基本数据类型、控制结构、函数与模块、文件操作（CSV、Excel、JSON）。
+4. **常用模块** — NumPy、Pandas、Matplotlib 等。
+5. **Python 与大语言模型** — 使用大语言模型进行代码生成与调试。
+
+### 第二部分 · Python 数据科学（4 节）
+
+1. **数据处理** — 数据清洗、描述性统计、数据库连接。
+2. **数据获取** — 爬虫与 API 调用。
+3. **数据可视化** — Matplotlib、Seaborn、Plotly 与基于大模型的自动图表生成。
+4. **大规模数据处理** — 分块读取、并行计算、GPU 加速。
+
+### 第三部分 · 经济金融应用案例（3 节）
+
+1. **经济金融案例分析** — 回归模型、供需关系、经济增长与金融文本分析。
+2. **Python 与机器学习** — 因果识别与房价预测。
+3. **Python 与大语言模型** — TimesFM 时间序列预测与博弈论案例。
 
 </div>
