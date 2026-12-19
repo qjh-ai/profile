@@ -7,7 +7,7 @@
 <meta name="description" content="邱杰宏，香港理工大学高级研究员。这里收录我在人工智能、应用经济学和软件工程领域的研究、项目与课程。" data-en="Jiehong Qiu, Senior Research Fellow at The Hong Kong Polytechnic University. Research, projects and teaching in AI, applied economics and software engineering.">
 <link rel="preload" href="images/jq-portrait.webp" as="image" fetchpriority="high">
 <link rel="icon" href="assets/jq/mark.svg">
-<link rel="stylesheet" href="assets/jq/style.css?v=bio1">
+<link rel="stylesheet" href="assets/jq/style.css?v=focus1">
 <script src="assets/jq/site.js?v=entry2" defer></script>
 </head>
 <body id="top">
@@ -16,7 +16,6 @@
 <defs>
 <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
 <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 9 7 9-7"/></symbol>
-<symbol id="plane" viewBox="0 0 24 24"><path d="m3 8 2-2 8 2 5-5c3-2 5 0 3 3l-5 5 2 8-2 2-4-7-5 4v3l-1 1-2-4-3-2 1-1h3l4-5Z"/></symbol>
 <symbol id="nodes" viewBox="0 0 24 24"><circle cx="12" cy="4" r="2.6"/><circle cx="5" cy="18" r="2.6"/><circle cx="19" cy="18" r="2.6"/><circle cx="12" cy="12" r="2"/><path d="M12 7v3m-2 3-3 3m7-3 3 3M9 4a10 10 0 0 0-7 10M15 4a10 10 0 0 1 7 10M9 21q3 1 6 0"/></symbol>
 <symbol id="chart" viewBox="0 0 24 24"><path d="M3 3v18h18M7 16v-3m6 3V9m6 7V5M6 8l5-4"/></symbol>
 <symbol id="code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 3l-4 18"/></symbol>
@@ -59,16 +58,39 @@
 <section id="expertise" class="block">
 <div class="wrap">
 <div class="heading"><small data-en="What I do">专业方向</small><h2 data-en="My Expertise">我的专长</h2></div>
-<div class="expertise">
-<article><h3><i><svg><use href="#plane"/></svg></i><span data-en="Aviation Analytics">航空网络</span></h3>
-<p data-en="I study how delays spread between airports and how changes in flight networks reshape connections between cities.">我研究航班延误如何在机场之间传递，以及航线网络的变化如何影响城市间的联系。</p></article>
-<article><h3><i><svg><use href="#chart"/></svg></i><span data-en="Applied Economics">应用经济学</span></h3>
-<p data-en="I use causal inference to study how factories respond to electricity prices and how households adapt to changes in temperature.">我用因果推断分析工厂如何应对分时电价，以及气温变化对不同家庭用能的影响。</p></article>
-<article><h3><i><svg><use href="#nodes"/></svg></i><span data-en="AI &amp; Machine Learning">人工智能与机器学习</span></h3>
-<p data-en="I work with graph neural networks for transport, computer vision for materials research and AI agents for engineering.">我用图神经网络研究交通系统，用计算机视觉分析材料微观结构，并探索工程领域的智能体。</p></article>
-<article><h3><i><svg><use href="#code"/></svg></i><span data-en="Software Engineering">软件工程</span></h3>
-<p data-en="I build tools for researchers and industry teams, from power grid fault detection to financial analysis and clinical data management.">我把模型做成研究人员和行业团队能直接使用的工具，应用于电网故障识别、金融分析和医疗数据管理。</p></article>
-</div></div></section>
+<figure class="focus-map" role="img" aria-labelledby="focus-description">
+<figcaption id="focus-description" class="focus-description" data-en="My work sits at the intersection of AI and machine learning, causal inference, software engineering, and empirical industrial organization.">我的研究聚焦于人工智能与机器学习、因果推断、软件工程和实证产业组织的交叉领域。</figcaption>
+<svg class="focus-sets" viewBox="0 0 800 520" preserveAspectRatio="none" fill="none" aria-hidden="true">
+<defs>
+  <ellipse id="focus-ai" cx="268" cy="180" rx="264" ry="159" transform="rotate(17 268 180)"/>
+  <ellipse id="focus-causal" cx="532" cy="180" rx="264" ry="159" transform="rotate(-17 532 180)"/>
+  <ellipse id="focus-software" cx="268" cy="340" rx="264" ry="159" transform="rotate(-17 268 340)"/>
+  <ellipse id="focus-io" cx="532" cy="340" rx="264" ry="159" transform="rotate(17 532 340)"/>
+  <clipPath id="inside-ai"><use href="#focus-ai"/></clipPath>
+  <clipPath id="inside-causal"><use href="#focus-causal"/></clipPath>
+  <clipPath id="inside-software"><use href="#focus-software"/></clipPath>
+  <linearGradient id="focus-ink" x1="0" y1="0" x2="1" y2="1">
+    <stop stop-color="#373786"/><stop offset="1" stop-color="#17144f"/>
+  </linearGradient>
+</defs>
+<g stroke-width="1.6" fill-opacity=".17" stroke-opacity=".8">
+  <use href="#focus-ai" fill="#55c9ff" stroke="#45baf0"/>
+  <use href="#focus-causal" fill="#ff9686" stroke="#fa807d"/>
+  <use href="#focus-software" fill="#9986fc" stroke="#9482f1"/>
+  <use href="#focus-io" fill="#ffbd53" stroke="#ffb348"/>
+</g>
+<!-- The highlighted area is the actual intersection of all four ellipses. -->
+<g clip-path="url(#inside-ai)"><g clip-path="url(#inside-causal)"><g clip-path="url(#inside-software)">
+  <use href="#focus-io" fill="url(#focus-ink)"/>
+</g></g></g>
+</svg>
+<div class="focus-label field-ai"><svg aria-hidden="true"><use href="#nodes"/></svg><span class="full" data-en="AI &amp; Machine Learning">AI 与 ML</span><span class="compact">AI &amp; ML</span></div>
+<div class="focus-label field-causal"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="5" cy="18" r="2.6"/><circle cx="19" cy="18" r="2.6"/><circle cx="12" cy="5" r="2.6"/><path d="m9 8-3.5 5.5m0-4v4h4M15 8l3.5 5.5m0-4v4h-4M9 18h6m-2-2 2 2-2 2"/></svg><span data-en="Causal Inference">因果推断</span></div>
+<div class="focus-label field-software"><svg aria-hidden="true"><use href="#code"/></svg><span data-en="Software Engineering">软件工程</span></div>
+<div class="focus-label field-io"><svg aria-hidden="true"><use href="#chart"/></svg><span data-en="Empirical Industrial Organization">实证产业组织</span></div>
+<div class="focus-label field-center"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/><circle cx="12" cy="12" r="2" fill="currentColor" stroke="none"/></svg><span data-en="My Focus">研究重点</span></div>
+</figure>
+</div></section>
 <div id="sections"></div>
 </main>
 <footer id="contact"><div class="wrap">
