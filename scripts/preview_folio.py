@@ -92,8 +92,10 @@ for file in sorted((root / "blog").glob("*/*.md")):
     content = rendered.replace('src="images/', f'src="../../../../blog/{file.parent.name}/images/')
     output.write_text(html.replace('NOTE_BODY', content), encoding="utf-8")
 
+wechat = yaml.safe_load((root / '_data/wechat.yml').read_text(encoding='utf-8'))
 (target / 'posts.js').write_text(
-    'window.portfolioPosts = ' + json.dumps(catalog, ensure_ascii=False, indent=2) + ';\n',
+    'window.wechatPosts = ' + json.dumps(wechat, ensure_ascii=False, indent=2) + ';\n'
+    + 'window.portfolioPosts = ' + json.dumps(catalog, ensure_ascii=False, indent=2) + ';\n',
     encoding='utf-8',
 )
 print(f"Preview ready: {len(catalog)} article editions. Open {root / 'index.html'}")

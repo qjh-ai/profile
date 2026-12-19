@@ -3,6 +3,7 @@ layout: null
 sitemap: false
 ---
 {% comment %}Jekyll resolves the final URL. Pairs use their source folder, never a translated title.{% endcomment %}
+window.wechatPosts = {{ site.data.wechat | jsonify }};
 window.portfolioPosts = [
 {% for entry in site.pages %}
   {% assign parts = entry.path | split: '/' %}

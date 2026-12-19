@@ -1,5 +1,5 @@
 // site.js owns the shared header, language and site root. The catalog contains
-// only metadata. Each edition is a complete HTML page rendered from Markdown.
+// metadata for Markdown editions and links to Chinese articles on WeChat.
 (() => {
   const languageCode = () => document.documentElement.lang.startsWith("zh") ? "zh" : "en";
   const here = document.body.dataset.note;
@@ -71,9 +71,14 @@
       const link = make(parent, "a", "", "note-link");
       link.href = post.url;
       link.hreflang = post.lang;
+      if (post.wechat) {
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+      }
       const meta = make(link, "span", post.category + " · ", "note-meta");
       make(meta, "time", post.date).dateTime = post.date;
-      if (post.lang !== (zh ? "zh" : "en")) meta.append(post.lang === "en" ? " · English" : " · 中文");
+      if (post.wechat && !zh) meta.append(" · Chinese original");
+      else if (post.lang !== (zh ? "zh" : "en")) meta.append(post.lang === "en" ? " · English" : " · 中文");
       make(link, "strong", post.title);
       if (!home && post.summary) make(link, "p", post.summary);
       if (!home && post.tags.length) {
@@ -111,7 +116,7 @@
         (!date.value || p.date === date.value) &&
         (!category.value || p.category === category.value) &&
         (!tag.value || p.tags.includes(tag.value)) &&
-        [p.title,p.summary,p.category,p.date,...p.tags].join(" ").toLowerCase().includes(query)
+        [p.title,p.otherTitle,p.summary,p.category,p.date,...p.tags].join(" ").toLowerCase().includes(query)
       );
       showEntries(results, matches, zh);
     }
@@ -125,6 +130,16 @@
     for (const post of posts) {
       if (!grouped.has(post.folder) || post.lang === lang) grouped.set(post.folder, post);
     }
+    // WeChat supplies one Chinese article with two localized listing titles.
+    for (const post of window.wechatPosts || []) {
+      if (!/^https:\/\/mp\.weixin\.qq\.com\/s\/[A-Za-z0-9_-]+$/.test(post.url)) continue;
+      grouped.set(post.url, {
+        url: post.url, folder: post.url, date: post.date, lang: "zh", wechat: true,
+        title: post[lang], otherTitle: post[lang === "zh" ? "en" : "zh"],
+        category: lang === "zh" ? "微信公众号" : "WeChat",
+        tags: post.tags?.[lang] || []
+      });
+    }
     const entries = [...grouped.values()].sort((a,b) =>
       b.date.localeCompare(a.date) || a.folder.localeCompare(b.folder));
     if (home) showEntries(host, entries.slice(0,3), lang === "zh");
@@ -133,7 +148,7 @@
 
   if (here) prepareArticle();
   const catalog = document.createElement("script");
-  catalog.src = new URL(offline ? "local/jq-preview/posts.js" : "assets/jq/posts.js", root);
+  catalog.src = new URL(offline ? "local/jq-preview/posts.js" : "assets/jq/posts.js?v=wechat1", root);
   catalog.onload = () => {
     const posts = window.portfolioPosts.map(post => ({
       ...post,

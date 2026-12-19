@@ -1,0 +1,64 @@
+# Only public article permalinks belong here. Both titles link to the Chinese original.
+- date: '2026-07-27'
+  url: https://mp.weixin.qq.com/s/M3ERCa2q2lbQdnWejFF-IA
+  zh: 'Kimi K3引发的开放模型之争'
+  en: 'How Kimi K3 Sparked a Debate Over Open AI Models'
+  tags:
+    zh: [Kimi K3, 开放模型]
+    en: [Kimi K3, Open models]
+
+- date: '2026-07-18'
+  url: https://mp.weixin.qq.com/s/ieQV3tzVqadG2z5rqNcE6A
+  zh: '新型AI垄断？大模型看人下菜碟的潜规则'
+  en: 'A New Kind of AI Monopoly? How Language Models Treat Users Differently'
+  tags:
+    zh: [大语言模型, 市场竞争]
+    en: [LLMs, Competition]
+
+- date: '2026-07-15'
+  url: https://mp.weixin.qq.com/s/--OytUMrKs3xROvnple4cA
+  zh: '不会AI，也毕不了业！'
+  en: 'No AI Skills, No Graduation!'
+  tags:
+    zh: [人工智能, 教育]
+    en: [AI, Education]
+
+- date: '2026-07-12'
+  url: https://mp.weixin.qq.com/s/7HekW8FqcjdhKxgBYKRTVg
+  zh: 'AI造假越来越逼真？谷歌的隐形水印，正在悄悄“打假”'
+  en: 'As AI Fakes Get More Convincing, Google’s Invisible Watermarks Help Spot Them'
+  tags:
+    zh: [生成式 AI, 数字水印]
+    en: [Generative AI, Digital watermarking]
+
+- date: '2026-07-11'
+  url: https://mp.weixin.qq.com/s/ItAmV5x0kZXf8-aZMn9lTg
+  zh: '基于AI与ML的因果推断系列文章(1)--线性回归不等于因果推断：很多人一开始就理解错了'
+  en: 'Causal Inference with AI and ML (1) — Why Linear Regression Alone Cannot Establish Causality'
+  tags:
+    zh: [因果推断, 线性回归, 机器学习]
+    en: [Causal inference, Linear regression, Machine learning]
+
+- date: '2026-07-04'
+  url: https://mp.weixin.qq.com/s/ucWy5ldWpSkK-4ZsnxKLMA
+  zh: '用大语言模型进行信息抽取，必知的原则'
+  en: 'Essential Principles for Extracting Information with Large Language Models'
+  tags:
+    zh: [大语言模型, 信息抽取]
+    en: [LLMs, Information extraction]
+
+- date: '2026-04-14'
+  url: https://mp.weixin.qq.com/s/vjBlY5Ym6UfQvBQDa6CrPA
+  zh: 'Text2SQL 必败？别把大模型想得太万能！'
+  en: 'Is Text2SQL Doomed? What Language Models Can and Can’t Do'
+  tags:
+    zh: [大语言模型, Text2SQL]
+    en: [LLMs, Text2SQL]
+
+- date: '2026-01-03'
+  url: https://mp.weixin.qq.com/s/x4I1XWybOn-mMIwaSP_zBg
+  zh: '从高中辍学到 OpenAI 研究员！AI 时代极致的自我进化样本'
+  en: 'From High School Dropout to OpenAI Researcher — A Story of Reinvention in the AI Era'
+  tags:
+    zh: [OpenAI, 自主学习]
+    en: [OpenAI, Self-directed learning]
