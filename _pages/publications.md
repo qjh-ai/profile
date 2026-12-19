@@ -25,11 +25,11 @@ author_profile: true
 
 <h2 data-zh="工作论文">Working Papers</h2>
 
-- **Jiehong Qiu**, Xiaowen Fu, Li Zou, Lanbing Li, Kun Wang. *Measuring Flight Marginal Network Value with Interpretable Machine Learning and Discrete Choice Model*.
+- **Jiehong Qiu**, Yulu He, Tiziana D’Alfonso, Xiaowen Fu, Chuanyang Zhu, and Kun Wang (2026). *Forecasting Cold-Start Airline Route Demand via ML-Driven Synthetic Matching with Dynamic Updating* (Submitted).
 
-- **Jiehong Qiu**, Yulu He, Tiziana D’Alfonso, Xiaowen Fu, Chuanyang Zhu, and Kun Wang. *Forecasting Cold-Start Airline Route Demand via ML-Driven Synthetic Matching with Dynamic Updating*. Submitted.
+- **Jiehong Qiu**, Xiaowen Fu, Li Zou, Lanbing Li, Kun Wang (2026). *Measuring Flight Marginal Network Value with Interpretable Machine Learning and Discrete Choice Model*.
 
-- **Jiehong Qiu**, Weichen Peng, Xiaowen Fu, Yahua Zhang, Kun Wang. *The Network Cost of Green Aviation: Direct and Spillover Effects of Sustainable Aviation Fuel Mandates*.
+- **Jiehong Qiu**, Weichen Peng, Xiaowen Fu, Yahua Zhang, Kun Wang (2026). *The Network Cost of Green Aviation: Direct and Spillover Effects of Sustainable Aviation Fuel Mandates*.
 
 - Wang Ziming, **Jiehong Qiu**, Wu Xiangru, Wang Kun, Fu Xiaowen. *How Does Air Connectivity Affect Bilateral Service Trade Before and During COVID-19? A Double Machine Learning Approach based on the US case*, 2025.
 
