@@ -15,7 +15,7 @@ permalink: /projects/
 <article class="project-feature echo" id="echo">
   <div class="project-type" data-en="Digital market antitrust analysis">数字经济反垄断智能分析系统</div>
   <h2>ECHO</h2>
-  <p data-en="ECHO uses AI to extract facts from antitrust case documents. It maps relationships between platforms, merchants and users, then connects the conduct at issue to potential harm to competition and the outcome of each case.">ECHO 用 AI 从反垄断案件原文中提取事实，围绕生态关系、竞争行为、竞争损害和案件结果四个维度，梳理平台、商家与用户之间的关系。</p>
-  <p data-en="Researchers can compare cases from China, the US and the EU on issues such as restrictions on platform access. They can follow each answer back to the original passage and check the evidence.">例如，研究平台限制第三方接入的影响时，可以对比中国、美国和欧盟的相关案件，通过智能问答定位原文段落，逐项核查判断依据。</p>
+  <p data-en="ECHO is a case analysis tool for antitrust research in the digital economy. To assess a platform’s conduct, researchers need to identify who is affected and how those effects spread. Above all, they need solid evidence from the original case documents to support their conclusions.">ECHO 智能分析系统是一套面向数字经济反垄断研究的案件分析工具。在研判平台行为时，研究者不仅需要厘清受影响主体与传导路径，更需要扎实的原文证据支撑结论。</p>
+  <p data-en="ECHO links the parties, conduct, competitive mechanisms and outcomes described across case documents. Researchers can search for and compare cases from China, the United States and the European Union on the same research question, then jump to the original passages with one click to verify key findings.">ECHO 将散落于案件材料中的主体、行为、竞争机制与结果结构化关联，支持围绕同一研究问题跨区域检索、对比中美欧案件，并一键回溯原文核查关键判断。</p>
   <a href="https://echo-antitrust.onrender.com/" target="_blank" rel="noopener noreferrer" data-en="Visit ECHO ↗">访问 ECHO 官网 ↗</a>
 </article>
