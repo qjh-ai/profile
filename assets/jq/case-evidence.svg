@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" fill="none">
+  <defs>
+    <linearGradient id="page" x1="102" y1="70" x2="212" y2="252" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff"/><stop offset="1" stop-color="#e4deff"/>
+    </linearGradient>
+    <linearGradient id="lens" x1="156" y1="156" x2="239" y2="229" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#876aea"/><stop offset="1" stop-color="#4231a9"/>
+    </linearGradient>
+    <g id="point"><circle r="13" fill="#8669f7" fill-opacity=".13"/><circle r="5.5" fill="white" stroke="#7963da" stroke-width="3"/></g>
+  </defs>
+  <circle cx="160" cy="160" r="137" stroke="#b3a7ec" stroke-dasharray="2 6"/>
+  <circle cx="160" cy="160" r="112" fill="#ebe7ff" stroke="#c0b6fb"/>
+  <g stroke="#a395ec" stroke-width="1.7">
+    <path d="M54 124L170 48 270 139 154 272 54 124Z" stroke-dasharray="5 5"/>
+    <path d="M54 124L270 139M170 48L154 272M54 124L74 232 154 272M270 139L246 88 170 48"/>
+  </g>
+  <use href="#point" x="54" y="124"/><use href="#point" x="170" y="48"/><use href="#point" x="270" y="139"/><use href="#point" x="154" y="272"/>
+  <g stroke="#9282e4" stroke-width="2">
+    <rect x="94" y="82" width="118" height="155" rx="10" transform="rotate(-9 153 159)" fill="#d9d2ff"/>
+    <path d="M114 78H191L222 109V224Q222 234 212 234H114Q104 234 104 224V88Q104 78 114 78Z" fill="url(#page)"/>
+    <path d="M191 78V101Q191 109 199 109H222" fill="#d4ceff"/>
+  </g>
+  <g stroke-linecap="round">
+    <path d="M124 107H161" stroke="#5745b7" stroke-width="6"/>
+    <path d="M124 132H198M124 148H169M124 164H150M124 180H153M124 208H167" stroke="#b3a9ef" stroke-width="4"/>
+    <path d="M224 211L263 250" stroke="#4838a8" stroke-width="13"/>
+    <circle cx="196" cy="182" r="42" fill="white" stroke="url(#lens)" stroke-width="8"/>
+    <path d="M174 170H215M174 182H203M174 194H211" stroke="#a394ee" stroke-width="4"/>
+    <path d="M174 182H203" stroke="#5d42d0" stroke-width="6"/>
+  </g>
+</svg>

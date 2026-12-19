@@ -15,10 +15,15 @@ const collections = [
   {
     id:"projects",label:["Industry collaborations","产业合作"],name:["Projects","行业项目"],
     archive:["projects","All projects","完整项目列表"],
-    rows:[
-      [["Smart Traffic Fund · 2024–present","智慧交通基金 · 2024 至今"],["Driver training for container trucks","集装箱卡车驾驶训练与评估"],["As the project’s data scientist, I work on an intelligent system for training and evaluating container truck drivers.","我以数据科学家的身份参与集装箱卡车智能驾驶训练与评估系统的研发。"]],
-      [["State Grid · 2019–2024","国家电网 · 2019–2024"],["Power grid data and fault identification","电网数据治理与故障识别"],["The work included tools for provincial grid data management, a knowledge graph and models to identify types of grid faults.","项目涵盖省级电网数据治理工具、基于知识图谱的数据管理，以及用数据识别电网故障类型。"]],
-      [["Finance · 2019–2024","金融 · 2019–2024"],["Financial risk and sentiment analysis","金融风险与市场情绪分析"],["My work in finance included a system for comparing regulatory rules, a financial risk model and a real-time sentiment index.","我参与的金融项目包括监管规则比对系统、金融风险评估模型和实时金融情绪指数。"]]
+    projects:[
+      {
+        name:"Aeromind", url:"https://www.aeromindx.com/",
+        description:["An AI platform that helps airlines and airports analyze passenger demand, plan routes and allocate capacity.","面向航司和机场的航空 AI 决策平台，支持客流分析、航线规划与运力调配。"]
+      },
+      {
+        name:"ECHO", url:"https://echo-antitrust.onrender.com/",
+        description:["An AI platform for comparing antitrust cases in digital markets and tracing findings back to the original evidence.","数字经济反垄断智能分析系统，支持跨案比较和原文证据核查。"]
+      }
     ]
   },
   {
@@ -104,6 +109,18 @@ function add(parent,tag,text,style) {
   parent.append(node);
   return node;
 }
+function renderProjects(list, projects) {
+  for (const {name, url, description} of projects) {
+    const link = add(list, "a", "", "project-row");
+    link.href = url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    add(link, "strong", name);
+    add(link, "p", description);
+    add(link, "span", "↗", "project-arrow").setAttribute("aria-hidden", "true");
+  }
+}
+
 function renderRows(list, rows) {
   for (const [category,title,body,citation,url] of rows) {
     const item = add(list,"details");
@@ -125,7 +142,7 @@ function renderRows(list, rows) {
 if (current) {
   if (!noteSource) select(".document h1").dataset.zh = current.name[1];
 } else {
-  for (const {id,label,name,archive,rows} of collections) {
+  for (const {id,label,name,archive,rows,projects} of collections) {
     if (id === "cv" && !showCV) continue;
     const section = add(select("#sections"),"section",null,"collection wrap");
     section.id = id;
@@ -136,6 +153,7 @@ if (current) {
     add(heading,"a",[en+" ↗",zh+" ↗"],"archive").dataset.tab = id;
     const list = add(section,"div");
     if (id === "blog") list.className = "latest-notes";
+    else if (projects) renderProjects(list, projects);
     else renderRows(list, rows);
   }
 }

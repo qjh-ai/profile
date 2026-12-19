@@ -4,39 +4,18 @@ title: Projects
 permalink: /projects/
 ---
 
-## <span data-zh="智能交通">Intelligent transport</span>
+<article class="project-feature aeromind" id="aeromind">
+  <div class="project-type" data-en="Aviation decision support">航空 AI 决策平台</div>
+  <h2>Aeromind</h2>
+  <p data-en="Aeromind combines flight and passenger data with aviation expertise. Airlines and airports can ask questions in plain language and track changes in demand, fares and capacity on interactive dashboards.">Aeromind（航信达）将航空运行数据与行业经验结合，让航司和机场团队用自然语言查询业务数据，通过交互式看板跟踪客流、票价和运力变化。</p>
+  <p data-en="When assessing a route, planners can compare passenger flows, connecting itineraries and flight schedules in an automatically generated report to decide where to add capacity or adjust connections.">评估一条航线时，规划团队可以通过系统自动生成的报告，对照旅客的出发地与目的地、中转路径和航班时刻，判断哪些航段值得增加运力、哪些中转衔接需要调整。</p>
+  <a href="https://www.aeromindx.com/" target="_blank" rel="noopener noreferrer" data-en="Visit Aeromind ↗">访问 Aeromind 官网 ↗</a>
+</article>
 
-- <span data-zh="集装箱卡车智能驾驶训练与评估系统（智慧交通基金，2024 至今）">Intelligent driving training and evaluation system for container trucks (Smart Traffic Fund, 2024–present)</span>
-
-## <span data-zh="电力行业">Power industry</span>
-
-- <span data-zh="国家电网省级电网数据治理工具开发与日常运维（2019–2024，四期）">State Grid provincial data governance tools and operations (2019–2024, four phases)</span>
-- <span data-zh="国家电网源网荷储协同优化（2021–2023，两期）">State Grid source, grid, load and storage coordination (2021–2023, two phases)</span>
-- <span data-zh="国家电网基于知识图谱的数据管理（2021）">Knowledge graph for State Grid data management (2021)</span>
-- <span data-zh="国家电网数据驱动的电网故障类型识别（2022–2024，两期）">Data-driven fault classification for State Grid (2022–2024, two phases)</span>
-
-## <span data-zh="金融行业">Finance</span>
-
-- <span data-zh="银行业监管规则比对系统（2019–2024，持续迭代）">Banking regulatory comparison system (2019–2024, ongoing iterations)</span>
-- <span data-zh="金融风险评估模型（2023–2024）">Financial risk assessment model (2023–2024)</span>
-- <span data-zh="实时金融情绪指数（2019–2020）">Real-time financial sentiment index (2019–2020)</span>
-
-## <span data-zh="医疗健康">Healthcare</span>
-
-- <span data-zh="耳鼻喉科电子病历大数据分析平台（2018–2020，两期）">Data analysis platform for ENT medical records (2018–2020, two phases)</span>
-- <span data-zh="人工智能辅助医学研究（2020–2024）">AI for medical research (2020–2024)</span>
-
-## <span data-zh="高校与科研机构">Academic institutions</span>
-
-- <span data-zh="高校科研大数据平台（2019–2020，两期）">Data platform for university research (2019–2020, two phases)</span>
-- <span data-zh="城市空间大数据平台（2017–2020，四期）">Urban spatial data platform (2017–2020, four phases)</span>
-- <span data-zh="人工智能辅助社会科学研究（2019–2020，两期）">AI for social science research (2019–2020, two phases)</span>
-
-## <span data-zh="电信行业">Telecommunications</span>
-
-- <span data-zh="电信基站选址系统（2018–2020，三期）">Telecom site selection system (2018–2020, three phases)</span>
-
-## <span data-zh="通用软件">Software platforms</span>
-
-- <span data-zh="智能写作系统（2019）">Intelligent writing system (2019)</span>
-- <span data-zh="奇点大数据平台（2020–2022）">Singularity Big Data Platform (2020–2022)</span>
+<article class="project-feature echo" id="echo">
+  <div class="project-type" data-en="Digital market antitrust analysis">数字经济反垄断智能分析系统</div>
+  <h2>ECHO</h2>
+  <p data-en="ECHO uses AI to extract facts from antitrust case documents. It maps relationships between platforms, merchants and users, then connects the conduct at issue to potential harm to competition and the outcome of each case.">ECHO 用 AI 从反垄断案件原文中提取事实，围绕生态关系、竞争行为、竞争损害和案件结果四个维度，梳理平台、商家与用户之间的关系。</p>
+  <p data-en="Researchers can compare cases from China, the US and the EU on issues such as restrictions on platform access. They can follow each answer back to the original passage and check the evidence.">例如，研究平台限制第三方接入的影响时，可以对比中国、美国和欧盟的相关案件，通过智能问答定位原文段落，逐项核查判断依据。</p>
+  <a href="https://echo-antitrust.onrender.com/" target="_blank" rel="noopener noreferrer" data-en="Visit ECHO ↗">访问 ECHO 官网 ↗</a>
+</article>

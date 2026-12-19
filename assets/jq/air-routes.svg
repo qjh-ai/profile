@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" fill="none">
+  <defs>
+    <linearGradient id="sky" x1="45" y1="36" x2="246" y2="283" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff"/><stop offset="1" stop-color="#ccefff"/>
+    </linearGradient>
+    <linearGradient id="route"><stop stop-color="#00bcd6"/><stop offset="1" stop-color="#2262cd"/></linearGradient>
+    <g id="port"><circle r="12" fill="#2eaeef" fill-opacity=".15"/><circle r="5.5" fill="#fff" stroke="#078bd0" stroke-width="3"/></g>
+  </defs>
+  <circle cx="160" cy="160" r="137" stroke="#8fcfeb" stroke-dasharray="2 6"/>
+  <g transform="rotate(-22 160 160)" stroke="#8dceeb" stroke-width="1.1">
+    <circle cx="160" cy="160" r="112" fill="url(#sky)"/>
+    <ellipse cx="160" cy="160" rx="85" ry="112"/>
+    <ellipse cx="160" cy="160" rx="40" ry="112"/>
+    <path d="M48 160H272M160 48V272M61 108Q160 79 259 108M61 212Q160 241 259 212M92 71Q160 56 228 71M92 249Q160 264 228 249"/>
+  </g>
+  <g stroke="url(#route)" stroke-width="2.4" stroke-linecap="round">
+    <path d="M68 203Q123 73 226 110Q267 143 246 212" stroke-dasharray="5 6"/>
+    <path d="M68 203Q150 127 246 212M68 203Q114 293 246 212" opacity=".6"/>
+    <path d="M27 226C115 231 207 143 272 57" stroke-width="3.5"/>
+  </g>
+  <use href="#port" x="68" y="203"/><use href="#port" x="246" y="212"/><use href="#port" x="226" y="110"/>
+  <g transform="translate(259 73) rotate(39)">
+    <path d="M0-34Q6-32 6-22L6-8 32 9V15L6 8 4 24 13 31V35L0 32-13 35V31L-4 24-6 8-32 15V9L-6-8-6-22Q-6-32 0-34Z" fill="#1668ba" stroke="#eff9ff" stroke-width="2.5" stroke-linejoin="round"/>
+  </g>
+</svg>
