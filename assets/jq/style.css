@@ -32,6 +32,8 @@ p{color:var(--text)}
 .intro .bio{max-width:32em;margin:16px 0 26px;font-size:clamp(16px,1.22vw,18px);line-height:1.68;text-wrap:pretty}
 .bio p+p{margin-top:.7em}
 .bio strong{color:var(--ink);font-weight:700}
+.bio mark{color:#006a9e;background:linear-gradient(transparent 55%,#cef1ff 55%);font-weight:750}
+.bio mark,.bio .product-name{white-space:nowrap}
 .bio a{font-weight:750;color:#0879ad;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
 .bio a:hover{color:var(--ink)}
 .nickname{margin-top:17px;font-size:clamp(18px,1.5vw,22px);line-height:1.5;letter-spacing:-.02em;font-weight:550}
