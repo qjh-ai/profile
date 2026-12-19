@@ -1,5 +1,7 @@
 // Both versions share the same section, item order and open state.
 // Each row holds a source, title and text in English and Chinese, then an optional link.
+// Keep the standalone CV available to existing links.
+const showCV = false;
 const collections = [
   {
     id:"research", label:["Selected work","学术成果"], name:["Research","研究论文"],
@@ -66,7 +68,7 @@ select("header").innerHTML = `
 <a data-tab="projects" data-zh="项目">Projects</a>
 <a data-tab="teaching" data-zh="公开课程">Open Courses</a>
 <a data-tab="blog" data-zh="博客">Blog</a>
-<a data-tab="cv" data-zh="简历">CV</a>
+${showCV ? '<a data-tab="cv" data-zh="简历">CV</a>' : ''}
 </nav>
 <div class="tools">
 <button id="language" lang="zh-CN">中文</button>
@@ -74,7 +76,7 @@ select("header").innerHTML = `
 </div>
 `;
 select(".brand img").src = new URL("assets/jq/mark.svg", root).href;
-select('#nav [data-tab="' + activeTab + '"]').setAttribute("aria-current", "page");
+select('#nav [data-tab="' + activeTab + '"]')?.setAttribute("aria-current", "page");
 const menu = select("#menu");
 menu.classList.toggle("current-section", !!current);
 function toggleMenu(open) {
@@ -124,6 +126,7 @@ if (current) {
   if (!noteSource) select(".document h1").dataset.zh = current.name[1];
 } else {
   for (const {id,label,name,archive,rows} of collections) {
+    if (id === "cv" && !showCV) continue;
     const section = add(select("#sections"),"section",null,"collection wrap");
     section.id = id;
     const heading = add(section,"div");
