@@ -69,8 +69,6 @@ select("header").innerHTML = `
 <a data-tab="cv" data-zh="简历">CV</a>
 </nav>
 <div class="tools">
-<a href="mailto:jiehqiu@polyu.edu.hk" aria-label="Email"><svg viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 9 7 9-7"/></svg></a>
-<a href="https://github.com/qjh-ai" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.79-.25.79-.56v-2.17c-3.23.7-3.91-1.37-3.91-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.17.08 1.78 1.2 1.78 1.2 1.04 1.77 2.72 1.26 3.39.96.1-.75.4-1.26.74-1.55-2.58-.3-5.29-1.29-5.29-5.74 0-1.27.45-2.31 1.2-3.12-.12-.29-.52-1.48.12-3.07 0 0 .98-.31 3.2 1.19a11.1 11.1 0 0 1 5.82 0c2.22-1.5 3.2-1.19 3.2-1.19.64 1.59.24 2.78.12 3.07.75.81 1.2 1.85 1.2 3.12 0 4.46-2.72 5.44-5.31 5.73.42.36.79 1.07.79 2.17v3.17c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg></a>
 <button id="language" lang="zh-CN">中文</button>
 <button id="menu" aria-controls="nav" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M2 6h20M2 12h20M2 18h20"/></svg></button>
 </div>
@@ -153,7 +151,6 @@ function translate(zh) {
   const name = zh ? "邱杰宏" : "Jiehong Qiu";
   select(".brand").setAttribute("aria-label", name);
   select(".portrait svg")?.setAttribute("aria-label", name);
-  select(".tools a").setAttribute("aria-label", zh ? "发送邮件" : "Email");
   for (const link of document.querySelectorAll("[data-tab]")) {
     link.href = tabURL(link.dataset.tab, zh);
   }
@@ -196,3 +193,42 @@ language.onclick=()=>{
     history.replaceState(null, "", fallback);
   }
 };
+
+// Account names stay in their searchable form in both languages.
+for (const trigger of document.querySelectorAll(".follow [aria-controls]")) {
+  const panel = document.getElementById(trigger.getAttribute("aria-controls"));
+  const account = panel.querySelector(".account-number b") || panel.querySelector(".social-account");
+  const status = panel.querySelector(".copy-message");
+  const card = panel.querySelector(".social-code img");
+  card.addEventListener("error", () => {
+    card.parentElement.hidden = true;
+    const hint = panel.querySelector("p");
+    const fallback = {
+      cn: "图片暂时无法加载，请复制上方账号在应用内搜索。",
+      en: "Image unavailable. Copy the account above and search in the app."
+    };
+    Object.assign(copy.find(item => item.el === hint), fallback);
+    hint.textContent = document.documentElement.lang === "en" ? fallback.en : fallback.cn;
+  });
+  trigger.addEventListener("click", () => {
+    status.textContent = "";
+    panel.showModal();
+  });
+  panel.addEventListener("click", event => {
+    if (event.target === panel) panel.close();
+  });
+  panel.querySelector(".copy-account").addEventListener("click", async () => {
+    const zh = document.documentElement.lang === "zh-CN";
+    try {
+      await navigator.clipboard.writeText(account.textContent);
+      status.textContent = zh ? "已复制" : "Copied";
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(account);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      status.textContent = zh ? "请手动复制上方选中的内容" : "Please copy the selected text above.";
+    }
+  });
+}
