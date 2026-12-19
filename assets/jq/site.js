@@ -21,7 +21,7 @@ const collections = [
         description:["An AI platform that helps airlines and airports analyze passenger demand, plan routes and allocate capacity.","面向航司和机场的航空 AI 决策平台，支持客流分析、航线规划与运力调配。"]
       },
       {
-        name:"ECHO", url:"https://echo-antitrust.onrender.com/",
+        name:"ECHO", url:"https://echo-antitrust.com/",
         description:["ECHO is China’s first intelligent system for antitrust analysis in the digital economy, combining an ecosystem perspective with AI and intelligent agents to provide professional workflows and explainable, reusable assessments that improve over time.","国内首个数字经济反垄断智能分析系统，以生态视角、融合AI及智能体技术，为数字经济反垄断分析提供可解释、可复用、持续进化智能研判能力与专业工作流。"]
       }
     ]
