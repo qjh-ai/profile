@@ -248,6 +248,38 @@ defaults:
       type: pages
     values:
       layout: note
+  - scope:
+      path: "baidu_verify_codeva-VThDBIU2hj.html"
+    values:
+      sitemap: false
+  - scope:
+      path: "baidu_verify_codeva-h3et4bAJYm.html"
+    values:
+      sitemap: false
+  - scope:
+      path: "files/paper1.pdf"
+    values:
+      sitemap: false
+  - scope:
+      path: "files/paper2.pdf"
+    values:
+      sitemap: false
+  - scope:
+      path: "files/paper3.pdf"
+    values:
+      sitemap: false
+  - scope:
+      path: "files/slides1.pdf"
+    values:
+      sitemap: false
+  - scope:
+      path: "files/slides2.pdf"
+    values:
+      sitemap: false
+  - scope:
+      path: "files/slides3.pdf"
+    values:
+      sitemap: false
 
 # Outputting
 permalink: /:categories/:title/

@@ -2,6 +2,7 @@
 layout: folio
 title: "Curriculum Vitae"
 permalink: /cv/
+sitemap: false
 author_profile: true
 ---
 
