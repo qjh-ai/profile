@@ -165,6 +165,7 @@ const copy = [...document.body.querySelectorAll("[data-zh], [data-en]")].map(el 
 }));
 const description = select('meta[name="description"]');
 const defaultDescription = description?.content;
+const defaultTitle = document.title;
 function translate(zh) {
   document.documentElement.lang = zh ? "zh-CN" : "en";
   for (const edition of document.querySelectorAll(".edition")) {
@@ -174,7 +175,7 @@ function translate(zh) {
   if (description && !noteSource) description.content = zh ? defaultDescription : description.dataset.en;
   document.title = current
     ? select(".document h1").textContent + (zh ? " · 邱杰宏" : " · Jiehong Qiu")
-    : (zh ? "邱杰宏 · 人工智能、经济学与软件工程" : "Jiehong Qiu · AI, Economics & Engineering");
+    : (zh ? defaultTitle : "Jiehong Qiu (邱杰宏) | Senior Research Fellow at The Hong Kong Polytechnic University");
   const name = zh ? "邱杰宏" : "Jiehong Qiu";
   select(".brand").setAttribute("aria-label", name);
   select(".portrait svg")?.setAttribute("aria-label", name);
