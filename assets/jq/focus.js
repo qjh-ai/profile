@@ -53,11 +53,10 @@
   });
 
   let hover = null, keyboard = null, pinned = null, active = null;
-  const toggle = map.querySelector(".focus-playback");
-  let paused = motion.matches;
   let frame = 0, lastTime = 0, phase = 0, visible = false;
   function animate(time) {
     frame = 0;
+    const paused = motion.matches;
     const dt = lastTime ? Math.min(64, time - lastTime) : 0;
     if (!paused && lastTime && dt < 1000 / 30 - 1) return schedule();
     lastTime = time;
@@ -80,20 +79,8 @@
     frame = lastTime = 0;
     schedule();
   }
-  function playback() {
-    const zh = document.documentElement.lang !== "en";
-    toggle.title = paused ? (zh ? "播放曲线动画" : "Play animation")
-                          : (zh ? "暂停曲线动画" : "Pause animation");
-    toggle.setAttribute("aria-label", toggle.title);
-    toggle.classList.toggle("paused", paused);
-    syncVisibility();
-  }
-  toggle.hidden = false;
-  toggle.addEventListener("click", () => { paused = !paused; playback(); });
-  motion.addEventListener("change", () => { paused = motion.matches; playback(); });
+  motion.addEventListener("change", syncVisibility);
   document.addEventListener("visibilitychange", syncVisibility);
-  document.addEventListener("portfolio:language", playback);
-  playback();
   function update() {
     active = hover || keyboard || pinned;
     map.classList.toggle("has-focus", !!active);

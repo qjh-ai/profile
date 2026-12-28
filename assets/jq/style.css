@@ -108,13 +108,6 @@ h2{font-size:clamp(37px,3.6vw,54px);line-height:1.13;letter-spacing:-.043em;font
 .focus-weave .ribbon-hit{cursor:pointer;pointer-events:stroke}
 .focus-weave .thread{pointer-events:none}
 .focus-core{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:1.3cqw;pointer-events:none}
-.focus-playback{
-  position:absolute;bottom:12px;left:50%;transform:translateX(-50%);width:32px;height:32px;
-  border:1px solid #e1e8f5;border-radius:50%;color:var(--text);background:white;cursor:pointer
-}
-.focus-playback:hover{color:var(--ink);background:#f4f7ff}
-.focus-playback:before{content:"";display:block;margin:auto;width:4px;height:10px;border-inline:3px solid}
-.focus-playback.paused:before{width:0;height:0;transform:translateX(1px);border:6px solid transparent;border-left:9px solid currentColor;border-right:0}
 .focus-core svg{width:11cqw;height:auto}
 .focus-core span{font-size:clamp(12px,4.35cqw,21px);font-weight:700;line-height:1.35;color:var(--ink)}
 .focus-field{
@@ -153,7 +146,6 @@ h2{font-size:clamp(37px,3.6vw,54px);line-height:1.13;letter-spacing:-.043em;font
 @media(max-width:760px){
   .focus-map{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto auto;padding:14px 5% 18px;column-gap:5%;border-radius:24px}
   .focus-art{grid-area:2/1/3/3;justify-self:center;width:min(94%,375px)}
-  .focus-playback{grid-area:2/1/3/3;bottom:0;left:0;transform:none}
   .field-causal{grid-area:1/2}
   .field-software{grid-area:3/1}
   .field-io{grid-area:3/2}
